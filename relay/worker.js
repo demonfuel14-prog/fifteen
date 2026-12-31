@@ -9,7 +9,7 @@ async function kalshi(path, keep, part = 'markets') {
   if (!r.ok) throw Error('kalshi ' + r.status);
   const val = (async () => (await r.json())[part] || [])(); if (saved.size > 100) saved.clear(); saved.set(path, { at: Date.now(), val }); return val;
 }
-async function current(coin) { const L = (await kalshi(`?series_ticker=KX${coin}15M&limit=5&status=open`, 2)).filter(m => sec(m.close_time) * 1e3 > Date.now()); return L.sort((a, b) => sec(a.close_time) - sec(b.close_time))[0] }
+async function current(coin) { const L = (await kalshi(`?series_ticker=KX${coin}15M&limit=5&status=open`, 1.2)).filter(m => sec(m.close_time) * 1e3 > Date.now()); return L.sort((a, b) => sec(a.close_time) - sec(b.close_time))[0] }
 const routes = {
   async '/kalshi'(coin) { const m = await current(coin); return m ? { close: sec(m.close_time), line: m.floor_strike, up: cents(m.yes_ask_dollars), down: cents(m.no_ask_dollars) } : {} },
   async '/odds'(coin) { const m = await current(coin); if (!m) return []; const e = sec(m.close_time), g = await kalshi(`/candlesticks?market_tickers=${m.ticker}&start_ts=${e - 900}&end_ts=${e}&period_interval=1`, 20); return (g[0]?.candlesticks || []).filter(c => c.end_period_ts * 1e3 <= Date.now()).map(c => [c.end_period_ts, Math.round(50 * (+c.yes_bid.close_dollars + +c.yes_ask.close_dollars))]) },
