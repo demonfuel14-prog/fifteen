@@ -361,13 +361,13 @@ function chart() {
   x.strokeStyle = '#33476a'; x.beginPath(); x.moveTo(0, px(f0)); x.lineTo(pw, px(f0)); x.moveTo(px(pw), 0); x.lineTo(px(pw), H - 24); x.stroke();
   const chip = (s, X0, y, bg, fg, al = 'left') => { x.font = '700 13px "Geist Mono",ui-monospace,Consolas,monospace'; const w = x.measureText(s).width + 14; if (al === 'right') X0 -= w; x.fillStyle = bg; x.beginPath(); x.roundRect(X0, y - 11, w, 22, 5); x.fill(); x.fillStyle = fg; x.fillText(s, X0 + 7, y + .5); return w };
   x.fillStyle = K.soft; x.fillText(pw < 500 ? 'Bought minus sold' : 'Bought minus sold, each candle', 10, bot + 12);
-  if (target) { const y = Y(target); x.strokeStyle = K.cu; x.lineWidth = 2; x.beginPath(); x.moveTo(0, y); x.lineTo(pw, y); x.stroke(); x.setLineDash([]); x.lineWidth = 1; const yp = Y(price), yy = Math.abs(yp - y) < 23 ? (y > yp ? yp + 23 : yp - 23) : y; chip(B(target), pw + 2, yy, K.cu, '#070c13'); chip('Price to beat', pw - 8, y + (yp > y ? -15 : 15), K.cu, '#070c13', 'right') }
   if (HL) {
     const e = edge.st === st && !still ? .4 : 1; edge.h = e < 1 ? edge.h + (rh - edge.h) * e : rh; edge.l = e < 1 ? edge.l + (rl - edge.l) * e : rl; edge.st = st; if (Math.abs(edge.h - rh) + Math.abs(edge.l - rl) > (hi - lo) * .001) dirty = true;
     const X1 = cl(xt(st * u), 0, pw); for (const [v, c] of [[edge.h, K.hi], [edge.l, K.lo]]) {
       const y = Y(v); x.strokeStyle = c; x.lineWidth = 1.5; x.globalAlpha = .4; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(0, y); x.lineTo(X1, y); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; x.lineWidth = 2; x.beginPath(); x.moveTo(X1, y); x.lineTo(pw, y); x.stroke(); x.lineWidth = 1;
     }
   }
+  if (target) { const y = Y(target); x.strokeStyle = K.cu; x.lineWidth = 2; x.beginPath(); x.moveTo(0, y); x.lineTo(pw, y); x.stroke(); x.setLineDash([]); x.lineWidth = 1; const yp = Y(price), yy = Math.abs(yp - y) < 23 ? (y > yp ? yp + 23 : yp - 23) : y; chip(B(target), pw + 2, yy, K.cu, '#070c13'); chip('Price to beat', pw - 8, y + (yp > y ? -15 : 15), K.cu, '#070c13', 'right') }
   const put2 = []; for (const [s, c, y, xs] of tags) { let X0 = Math.min(xs + 5, pw - 130); if (target && X0 > pw - 265 && Math.abs(Y(target) + (Y(price) > Y(target) ? -15 : 15) - y) < 23) X0 = Math.max(5, pw - 268); if (put2.some(q => Math.abs(q[1] - y) < 23 && Math.abs(q[0] - X0) < 135)) continue; put2.push([X0, y]); chip(s, X0, y, c === K.up ? '#0f3324' : '#3a1620', c) }
   if (away[-1]) chip(`Supply ${B(away[-1][0].lo)}, $${usd(away[-1][1])} up`, 5, 14.5, '#3a1620', K.down); if (away[1]) chip(`Demand ${B(away[1][0].hi)}, $${usd(away[1][1])} down`, 5, bot - 14.5, '#0f3324', K.up);
   if (HL) {
