@@ -246,7 +246,7 @@ function panel() {
 /* ---------- Kalshi's own price: only when the page is opened through Fifteen.py, because Kalshi turns web pages away ---------- */
 const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 // on a phone the same numbers come through a small relay
-const RELAY = '', KB = local ? '' : RELAY, reach = local || !!RELAY;
+const RELAY = 'https://fifteen-relay.demonfuel14.workers.dev', KB = local ? '' : RELAY, reach = local || !!RELAY;
 const odds = k => cl(Math.round((k.up + 100 - k.down) / 2), 1, 99); // Kalshi's chance of up: halfway between the two prices
 let path = [], pathSt = 0; async function kalshi() { if (reach && !document.hidden) try { const r = await fetch(KB + '/kalshi?coin=' + COIN, { signal: AbortSignal.timeout(6000) }), d = await r.json(); if (!r.ok) throw 0; server = true; if (d.close && d.up > 0 && d.down > 0) { kal = { st: Math.round(d.close / 60) - 15, up: d.up, down: d.down, line: d.line, at: Date.now() }; if (pathSt !== kal.st) { pathSt = kal.st; path = []; back(kal.st) } path.push([now(), odds(kal)]) } } catch { } setTimeout(kalshi, local ? 1500 : 3000) }
 // the part of the round from before the page was opened
