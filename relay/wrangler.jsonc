@@ -1,0 +1,7 @@
+{
+  // Passes Kalshi's public prices to the Fifteen page. Read-only, no keys, nothing stored. Runs on Cloudflare's free plan
+  "name": "fifteen-relay",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true
+}
