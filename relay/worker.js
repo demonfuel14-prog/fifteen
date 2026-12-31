@@ -5,7 +5,7 @@ const COINS = ['BTC', 'ETH', 'XRP', 'BNB', 'ZEC'], saved = new Map();
 const sec = s => Date.parse(s) / 1e3, cents = v => Math.round((+v || 0) * 1000) / 10;
 async function kalshi(path, keep, part = 'markets') {
   const o = saved.get(path); if (o && Date.now() - o.at < keep * 1e3) return o.val;
-  const r = await fetch(API + path, { headers: { accept: 'application/json', 'user-agent': 'fifteen-personal' }, signal: AbortSignal.timeout(6000) });
+  let r; for (let k = 0; k < 3; k++) { r = await fetch(API + path, { headers: { accept: 'application/json', 'user-agent': 'fifteen-personal' }, signal: AbortSignal.timeout(6000) }); if (r.status !== 429) break; await new Promise(d => setTimeout(d, 300 + 500 * k)) } // busy: ask again shortly
   if (!r.ok) throw Error('kalshi ' + r.status);
   const val = (async () => (await r.json())[part] || [])(); if (saved.size > 100) saved.clear(); saved.set(path, { at: Date.now(), val }); return val;
 }
