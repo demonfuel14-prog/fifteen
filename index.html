@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0a0705"><title>Fifteen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffb347'/%3E%3Cpath d='M16 5v11h11' stroke='%23120d08' stroke-width='4.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f6f1e8;--soft:#a39c90;--up:#2ee6a0;--down:#ff4d6d;--cu:#ffb347;--or:#ff7a2f;--card:#0c0a08;--in:#15110d;--line:#2c241b;--m:"Geist Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{color:var(--ink);font:400 15px/1.45 Geist,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;padding:14px;background:radial-gradient(900px 420px at 88% -6%,#7a2f0c66,transparent 70%),radial-gradient(800px 520px at -5% 55%,#5a1c1255,transparent 70%),radial-gradient(900px 600px at 105% 95%,#6b3a0a4d,transparent 70%),#0a0705;background-attachment:fixed;display:grid;gap:14px}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--cu);outline-offset:2px}h2{font-size:15.5px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.cu{color:var(--cu)}.soft{color:var(--soft)}.mono,b.up,b.down{font-family:var(--m)}
+.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(150deg,#ff9a3d99,#3b2a1c 30%,#3b2a1c 70%,#ff5a3d77) border-box;border:1.5px solid transparent;border-radius:18px;box-shadow:0 0 34px #ff7a2f14}
+#call.up{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,#2ee6a0,#1b4a38 45%,#2ee6a066) border-box;color:inherit;box-shadow:0 0 40px #2ee6a01f}#call.down{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,#ff4d6d,#54202c 45%,#ff4d6d66) border-box;color:inherit;box-shadow:0 0 40px #ff4d6d1f}
+header{display:flex;align-items:center;gap:10px 22px;padding:12px 18px;flex-wrap:wrap}#logo{font-weight:900;font-size:21px;letter-spacing:-.03em;display:flex;gap:9px;align-items:center}#logo svg{width:26px;height:26px}
+#tw{display:flex;align-items:center;gap:12px;margin-inline:auto}#ten{display:flex;gap:6px}#ten i{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font:700 15px/1 Arial;background:linear-gradient(#3df0ad,#1fbf86);color:#062a1c;font-style:normal}#ten i.x{background:linear-gradient(#ff6b85,#d92f50);color:#2b030b}#ten i:last-child{outline:2px solid var(--ink);outline-offset:2px}#rec{font-size:14px}
+.pill{min-height:36px;padding:0 13px;border-radius:9px;font:500 14px var(--m);color:var(--ink)}.pill:hover{background:#2c241b}.seg{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--in)}.pill[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--or),0 0 14px #ff7a2f55;background:#2b1809;color:#ffd9a6}
+#grid{display:grid;grid-template-columns:352px minmax(0,1fr);gap:14px;align-items:stretch}#call{padding:16px;display:grid;gap:13px;align-content:start}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}#btc{width:27px;height:27px;border-radius:50%;background:linear-gradient(#ffbf5a,#f08a1c);color:#2a1500;display:grid;place-items:center;font-weight:900;font-size:16px}#st{margin-left:auto;font:700 12.5px var(--m);padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--soft)}#st.ok{color:var(--up);border-color:#1d6b4d;background:#0c2a1e}#st.bad{color:var(--down);border-color:#7a2a3a}#when{font:400 13.5px var(--m);color:var(--soft)}
+#left{font-weight:900;font-size:36px;line-height:1;letter-spacing:-.03em;background:linear-gradient(#ffd98a,#ff8a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bar{position:relative;height:7px;border-radius:4px;margin-top:11px;background:linear-gradient(90deg,#ffd56b,#ff8a2f 45%,#ff3d72)}#bar u{position:absolute;inset:0 auto 0 0;background:#241c15;border-radius:4px 0 0 4px}#bar i{position:absolute;top:-4px;width:2px;height:15px;background:var(--ink)}#bar b{position:absolute;top:-4px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#fff3d6;box-shadow:0 0 14px 4px #ff9a3dbb}
+#say{font-weight:900;font-size:58px;line-height:.95;letter-spacing:-.045em;color:#b9bdc9}#say.up{color:var(--up)}#say.down{color:var(--down)}#pc{font-weight:900;font-size:36px;line-height:1.05;letter-spacing:-.03em;color:#b9bdc9}#pc.up{color:var(--up)}#pc.down{color:var(--down)}#tag{font:700 12.5px var(--m);border:1px solid #4a4034;border-radius:7px;padding:3px 9px;display:inline-block;margin-top:9px}#note{font:400 13.5px var(--m);color:var(--soft)}
+#risk{border:1.5px dashed #a5521f;border-radius:13px;padding:13px;background:linear-gradient(160deg,#35150a,#160b07);min-height:128px}#risk h2{font-size:18px;font-weight:900;background:linear-gradient(#ffb347,#ff6a2f);-webkit-background-clip:text;background-clip:text;color:transparent}#risk p{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:14.5px}.nt{font-size:13px;font-weight:700;background:#4a2412;border-radius:7px;padding:3px 9px}.rc{font-size:19px}.lv{display:flex;gap:5px;align-items:center;font-weight:700}.lv i{width:17px;height:8px;border-radius:3px;background:#4a2c1c}.l1{color:var(--up)}.l2{color:var(--cu)}.l3{color:var(--down)}.l1 i:first-child,.l2 i:nth-child(-n+2),.l3 i{background:currentColor}
+.box{background:var(--in);border:1px solid var(--line);border-radius:13px;padding:13px}#kp{font-size:17px;margin-top:9px}#ks{height:12px;border-radius:6px;background:linear-gradient(90deg,#ff4d6d,#ff2f7a);overflow:hidden;margin:7px 0 9px}#ks u{display:block;height:100%;background:linear-gradient(90deg,#1f9f73,#2ee6a0);border-right:3px solid #fff}#kman{display:flex;gap:8px;align-items:center;margin:9px 0}
+input,select{background:#0a0806;border:1px solid #43372a;border-radius:9px;height:40px;padding:0 10px;width:62px;font-family:var(--m)}select{width:auto}
+#three{display:grid;grid-template-columns:repeat(3,1fr)}#three div+div{border-left:1px solid var(--line);padding-left:12px}#three span{display:block;font:400 12.5px var(--m);color:var(--soft)}#three b{font:700 16px var(--m)}
+#sl{list-style:none;padding:0;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:14px;color:var(--soft)}#sl li{display:flex;justify-content:space-between}
+#got summary{cursor:pointer;font-weight:700;text-align:center;list-style:none;color:var(--ink)}#got summary::-webkit-details-marker{display:none}#got summary b{color:var(--cu)}#got{border-color:#6b4d1d;background:#1d1608}#got form{display:flex;gap:8px;align-items:end;margin-top:12px;flex-wrap:wrap}#got label{font-size:13px;color:var(--soft);display:grid;gap:3px}.go{background:linear-gradient(#ffc463,#ff8f2f);color:#241300;font-weight:700;height:40px;font-family:inherit}.go:hover{background:#ffc463}
+#main{display:flex;flex-direction:column;min-width:0;padding:15px 0 0;overflow:hidden}#hd{display:flex;gap:8px 30px;flex-wrap:wrap;align-items:end;padding:0 18px 13px}#hd span.l{display:block;font:400 12.5px var(--m);color:var(--soft)}#hd b{font:700 23px/1.2 var(--m);letter-spacing:-.02em}#dist{margin-left:auto;font-size:15px}#dist b{font-size:15px}
+#ct{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 18px 12px}#hov{font:400 13px var(--m);color:var(--soft);margin-left:auto}#cw{position:relative;flex:1;min-height:560px;border-top:1px solid var(--line)}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+#low{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#low>.card{padding:17px 18px}.fl{white-space:nowrap;display:grid;grid-template-columns:6.8em 1fr 3em;gap:12px;align-items:center;margin-top:10px;font-family:var(--m);font-size:14px}.fl i{height:13px;display:flex;background:var(--down);overflow:hidden;border-radius:5px}.fl u{background:var(--up);border-right:2px solid #fff;transition:width .4s}.fl b{text-align:right}
+#dep{display:flex;gap:2px;height:80px;margin-top:18px;align-items:flex-end;border-bottom:1px solid var(--line)}#dep i{flex:1;height:100%;display:flex;gap:1px;align-items:flex-end}#dep u,#dep b{flex:1 1 0;background:var(--down);border-radius:3px 3px 0 0}#dep b{background:var(--up)}#dep u[style='height:0%'],#dep b[style='height:0%']{display:none}#dx{display:flex;justify-content:space-between;font:400 13px var(--m);color:var(--soft);padding:6px 0 8px}#dx b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14.5px}td,th{padding:8px 8px 8px 0;border-top:1px solid var(--line);text-align:left;font-weight:400}th{color:var(--soft);font-size:13.5px;border:0}td:last-child,th:last-child{text-align:right;padding-right:0}#lv .s{color:var(--down)}#lv .dm{color:var(--up)}#lv td:nth-child(2){font-family:var(--m);white-space:nowrap}#dl{margin-left:.35em}#snd{border:1px solid var(--line)}#lv .now td{color:var(--cu);font-weight:700}#mine p,#test p{margin-top:8px;color:var(--soft)}#test p b{color:var(--ink)}
+@media(max-width:900px){body{padding:9px;gap:9px}#grid,#low{grid-template-columns:minmax(0,1fr);gap:9px}#tw{order:9;width:100%;margin:0;flex-wrap:wrap;gap:8px}#snd{margin-left:auto}#ten i{width:26px;height:26px}#cw{min-height:430px}#dist{margin:0}#hov{width:100%;margin:0}.seg .pill{padding:0 10px}td{font-size:13.5px}}
+</style></head><body>
+<header class="card"><div id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffb347"/><path d="M16 5v11h11" stroke="#120d08" stroke-width="4.5" fill="none"/></svg>Fifteen</div><div id="tw"><span class="mono soft">Last 10</span><div id="ten"></div><span id="rec" class="soft"></span></div><button class="pill" id="snd" aria-pressed="false">Voice off</button></header>
+<div id="grid"><div id="call" class="card">
+<div class="row" style="justify-content:start"><span id="btc" aria-hidden="true">B</span><b>Bitcoin</b><span id="when"></span><span id="st" role="status">Connecting</span></div>
+<div><div class="row" style="justify-content:start;align-items:baseline"><span id="left">–</span><span class="mono soft" style="font-size:13.5px">left in this round</span></div><div id="bar"><u></u><i style="left:13.33%"></i><i style="left:33.33%"></i><b></b></div></div>
+<div><div class="row" aria-live="polite" style="align-items:start"><div><h1 id="say">WAIT</h1><span id="tag">Loading</span></div><div style="text-align:right"><div id="note"></div><div id="pc"></div></div></div><p id="sub" style="margin-top:9px">Getting the last few hours of Bitcoin.</p></div>
+<div id="risk"><div class="row"><h2>RISKY CALL</h2><span class="nt">Not the call</span></div><div id="rk"></div></div>
+<details id="got" class="box"><summary><b>Got in?</b> Log your price</summary><form><label>Side<select id="ls"><option value="1">Up</option><option value="-1">Down</option></select></label><label>Paid, ¢<input id="lc" inputmode="numeric" maxlength="2" required></label><label>Contracts<input id="ln" inputmode="numeric" maxlength="6" value="10" style="width:78px" required></label><button class="pill go">Log it</button></form><p id="lm" class="down" role="alert"></p></details>
+<div class="box"><div class="row"><h2>Kalshi’s price</h2><span id="ksrc" class="mono soft" style="font-size:13px"></span></div><div id="klive" hidden><div class="row" id="kp"><b class="up"></b><b class="down"></b></div><div id="ks"><u></u></div></div><div id="kman"><label class="up" for="ku">Up</label><input id="ku" inputmode="numeric" maxlength="2" placeholder="¢"><label class="down" for="kd">Down</label><input id="kd" inputmode="numeric" maxlength="2" placeholder="¢"></div><p id="kv" class="soft"></p></div>
+<div class="box" id="three"><div><span>Bot vs price</span><b id="c2">–</b></div><div><span>Reads now</span><b id="c1">–</b></div><div><span>Usual move</span><b id="c3">–</b></div></div>
+<div class="box"><div id="sig"></div><ul id="sl"></ul></div></div>
+<div id="main" class="card"><div id="hd"><div><span class="l">BTC</span><b id="px">…</b> <b id="dl"></b></div><div><span class="l">Price to beat</span><b id="beat" class="cu">…</b></div><p id="dist"></p></div>
+<div id="ct"><div class="seg"><button class="pill" data-v="1" aria-pressed="false">1s</button><button class="pill" data-v="10" aria-pressed="false">10s</button><button class="pill" data-v="60" aria-pressed="true">1m</button><button class="pill" data-v="300" aria-pressed="false">5m</button><button class="pill" data-v="900" aria-pressed="false">15m</button></div><div class="seg"><button class="pill" data-l="0" aria-pressed="true">Candles</button><button class="pill" data-l="1" aria-pressed="false">Line</button></div><div class="seg"><button class="pill" id="zo" aria-label="Zoom out">–</button><button class="pill" id="zr">Reset</button><button class="pill" id="zi" aria-label="Zoom in">+</button></div><div class="seg"><button class="pill" id="ema" aria-pressed="true">Averages</button><button class="pill" id="lev" aria-pressed="true">Levels</button></div><span id="hov"></span></div>
+<div id="cw"><canvas id="cv" role="img" aria-label="Live Bitcoin chart with the price to beat and supply and demand levels"></canvas></div></div></div>
+<div id="low"><div class="card"><h2>Order flow</h2><div id="flow"></div><div id="dep" aria-hidden="true"></div><div id="dx"><span id="d0"></span><b id="d1"></b><span id="d2"></span></div><p id="book" class="soft"></p></div><div class="card"><h2>Supply and demand</h2><table id="lv"><tbody></tbody></table></div>
+<div class="card"><div class="row"><h2>Your trades</h2><b id="tot"></b></div><div id="mine"></div></div>
+<div class="card" id="test"><h2>How it did on 2,780 real Kalshi rounds</h2><table><tr><th>Callout</th><th>How often</th><th>Right</th><th>Kalshi charged</th></tr><tr><td>The call, 13:00 left</td><td>37%</td><td>74%</td><td>73¢</td></tr><tr><td>Risky, level 1</td><td>33%</td><td>87%</td><td>85¢</td></tr><tr><td>Risky, level 2</td><td>40%</td><td>70%</td><td>68¢</td></tr><tr><td>Risky, level 3</td><td>27%</td><td>58%</td><td>56¢</td></tr></table><p><b>No clear profit yet.</b> After fees, the call lost about a cent a contract and the risky calls made about a cent. Both are small enough to be luck.</p><p>The signals and levels are here to read. In testing they didn’t make the calls any better. December 2026. Not financial advice, and it never places a trade.</p></div></div>
+<script>
+/* Quarter: the maths. No page code in here, so the same file runs in the browser and in the backtest.
+   A candle is [minute, open, high, low, close]; minutes are counted from 1970, and candles have no gaps. */
+(function (root) {
+  const cdf = z => { // normal curve, good to 1e-7
+    const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989422804 * Math.exp(-z * z / 2),
+      p = d * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - p : p;
+  };
+  const sd = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)) };
+  const mean4 = c => (c[1] + c[2] + c[3] + c[4]) / 4;
+
+  /* how far Bitcoin usually moves in a minute, as a fraction: the last 10, 30 and 120 minutes blended. i = last closed candle */
+  function vol(C, i) {
+    const r = []; for (let k = Math.max(1, i - 119); k <= i; k++) r.push(Math.log(C[k][4] / C[k - 1][4]));
+    return Math.max(1.2e-4, Math.sqrt(.25 * sd(r.slice(-10)) ** 2 + .4 * sd(r.slice(-30)) ** 2 + .35 * sd(r) ** 2));
+  }
+  /* chance the round ends UP. Kalshi settles on the average of the last sixty seconds, so that minute counts for less and less.
+     secs = seconds left; known = average of the final minute so far (only used inside that minute) */
+  function chance(price, target, v, secs, known) {
+    let mid = price, mins;
+    if (secs > 60) mins = (secs - 60) / 60 + 1 / 3;
+    else { const w = Math.max(0, secs) / 60; mid = known == null ? price : known * (1 - w) + price * w; mins = w ** 3 / 3 }
+    const z = (mid - target) / (v * price * Math.sqrt(Math.max(mins, 1e-5)));
+    return Math.min(.995, Math.max(.005, cdf(Math.max(-5, Math.min(5, z)))));
+  }
+  const fee = p => Math.ceil(7 * p * (1 - p) - 1e-9) / 100;             // per contract on its own, rounded up to a cent
+  const feeRaw = p => .07 * p * (1 - p);                               // per contract in a bigger order
+  /* the most a side is worth paying: chance minus the fee, in whole cents, rounded down */
+  const most = p => { for (let c = 99; c > 0; c--) if (c / 100 + feeRaw(c / 100) <= p) return c; return 0 };
+
+  const fair = p => Math.min(97, most(p));
+
+  /* supply and demand: the five-minute candle right before a strong move. It goes when price closes through it, or after a day */
+  function zones(F) {
+    let Z = []; for (let i = 25; i < F.length; i++) {
+      const c = F[i], b = c[4] - c[1]; let a = 0; for (let k = i - 24; k < i; k++) a += F[k][2] - F[k][3]; a /= 24;
+      Z = Z.filter(z => (z.side > 0 ? c[4] >= z.lo : c[4] <= z.hi) && i - z.i < 288);
+      for (const z of Z) if (c[3] <= z.hi && c[2] >= z.lo) { if (!z.inn) z.tests++; z.inn = true } else z.inn = false;
+      if (Math.abs(b) > 1.3 * a) { const q = F[i - 1]; Z.push(b > 0 ? { lo: q[3], hi: Math.max(q[1], q[4]), side: 1, i, t: q[0], tests: 0, push: Math.abs(b) / a, inn: true } : { lo: Math.min(q[1], q[4]), hi: q[2], side: -1, i, t: q[0], tests: 0, push: Math.abs(b) / a, inn: true }) }
+    }
+    return Z;
+  }
+  // overlapping levels on the same side are drawn as one
+  function tidy(Z) {
+    const out = []; for (const s of [1, -1]) { const L = Z.filter(z => z.side === s).sort((a, b) => a.lo - b.lo); let cur = null; for (const z of L) { if (cur && z.lo <= cur.hi) { cur.hi = Math.max(cur.hi, z.hi); cur.tests = Math.max(cur.tests, z.tests); cur.push = Math.max(cur.push, z.push); cur.n++; cur.t = Math.min(cur.t, z.t) } else { cur = { ...z, n: 1 }; out.push(cur) } } }
+    return out;
+  }
+  const five = C => { const o = []; for (const c of C) { const t = c[0] - c[0] % 5, l = o[o.length - 1]; if (l && l[0] === t) { l[2] = Math.max(l[2], c[2]); l[3] = Math.min(l[3], c[3]); l[4] = c[4] } else o.push([t, c[1], c[2], c[3], c[4]]) } return o };
+
+  /* the two callouts. With 13:00 left: up or down when a side is at 65% or more, otherwise skip.
+     With 10:00 left: a risky call on whichever side leads. Level 1 is the least risky, 3 the most */
+  const RULE = { main: 2, at: .65, risky: 5 }, level = p => p >= .75 ? 1 : p >= .6 ? 2 : 3;
+  function round(C, at, start) { // at(minute) gives the index of a closed candle; start = minute the round opens
+    const b = at(start - 1); if (b == null || b < 120) return null; const target = mean4(C[b]), out = { start, target };
+    const read = k => { const i = at(start + k - 1); if (i == null) return null; const p = chance(C[i][4], target, vol(C, i), (15 - k) * 60); return { k, up: p > .5, p: Math.max(p, 1 - p) } };
+    out.main = read(RULE.main); if (out.main) out.main.skip = out.main.p < RULE.at; out.risky = read(RULE.risky); if (out.risky) out.risky.level = level(out.risky.p);
+    const e = at(start + 14); if (e != null) { out.end = mean4(C[e]); out.up = out.end >= target } return out;
+  }
+  root.Core = { cdf, vol, chance, fee, most, fair, zones, tidy, five, round, mean4, RULE, level };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script><script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], C = Core, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CB = 'https://api.exchange.coinbase.com/products/BTC-USD', BN = 'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT';
+const usd = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }), clock = s => { s = Math.max(0, Math.ceil(s)); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0') };
+const hm = m => new Date(m * 6e4).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+/* M: minute candles, S: second candles, both [time, open, high, low, close, bought, sold]. F: five-minute candles for the levels */
+let M = [], S = [], F = [], Z = [], price = 0, skew = 0, ready = false, lastCb = 0, lastBn = 0, book = { b: new Map, a: new Map }, walls = null, calls = new Map, dirty = true, view = 60, zoom = 1, line = false, bas = 0, showE = true, showZ = true, kal = null, server = false, hover = null;
+const now = () => (Date.now() + skew) / 1e3;
+const j = async (u, n = 3) => { for (let k = 0; ; k++) try { const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(9000) }); if (!r.ok) throw Error(r.status); return await r.json() } catch (e) { if (k >= n) throw e; await new Promise(r => setTimeout(r, 600 * (k + 1))) } };
+
+/* ---------- history ---------- */
+const fill = (L, step) => { const o = []; for (const c of L) { let p = o[o.length - 1]; if (p && c[0] <= p[0]) continue; while (p && c[0] > p[0] + step) { p = [p[0] + step, p[4], p[4], p[4], p[4], 0, 0]; o.push(p) } o.push(c) } return o };
+async function cbCandles(g, pages) { const t = Math.floor(now() / g) * g; const P = await Promise.all([...Array(pages)].map((_, k) => j(`${CB}/candles?granularity=${g}&start=${t - (k + 1) * 300 * g + g}&end=${t - k * 300 * g}`))); return fill(P.flat().map(c => [c[0] / 60, c[3], c[2], c[1], c[4], 0, 0]).sort((a, b) => a[0] - b[0]), g / 60) }
+async function history() {
+  const [m, f] = await Promise.all([cbCandles(60, 4), cbCandles(300, 2)]); if (m.length < 400) throw Error('short history');
+  let flow = [], secs = []; try { [flow, secs] = await Promise.all([j(BN + '&interval=1m&limit=600', 1), j(BN + '&interval=1s&limit=1000', 1)]) } catch { }
+  const by = new Map(flow.map(k => [k[0] / 6e4, k])); for (const c of m) { const k = by.get(c[0]); if (k) { c[5] = +k[9]; c[6] = k[5] - k[9] } }
+  // the first few minutes of seconds are borrowed from Binance and lined up with Coinbase, until enough live seconds arrive
+  const q = m[m.length - 2], k = by.get(q[0]), off = k ? q[4] - k[4] : 0;
+  const old = secs.map(k => [k[0] / 1e3, +k[1] + off, +k[2] + off, +k[3] + off, +k[4] + off, +k[9], k[5] - k[9]]);
+  const cut = S.find(s => s[7])?.[0] ?? 1e12; S = fill([...old.filter(s => s[0] < cut), ...S.filter(s => s[7] || s[0] >= cut)], 1);
+  // keep anything newer that the live feed has already built
+  const last = m[m.length - 1][0]; for (const c of M) if (c[0] > last) m.push(c); else if (c[0] === last) { const x = m[m.length - 1]; x[2] = Math.max(x[2], c[2]); x[3] = Math.min(x[3], c[3]); x[4] = c[4]; x[5] = Math.max(x[5], c[5]); x[6] = Math.max(x[6], c[6]) }
+  M = fill(m, 1); F = f; if (!price) price = M[M.length - 1][4]; levels(); past(); ready = true; dirty = true;
+}
+function levels() { // five-minute history, with the newest part rebuilt from live minutes
+  const L = C.five(M), a = L[1][0], all = fill([...F.filter(c => c[0] < a), ...L.slice(1)], 5); Z = C.tidy(C.zones(all.slice(0, -1))).filter(z => z.side > 0 ? price >= z.lo : price <= z.hi) }
+
+/* ---------- live ---------- */
+function bar(L, t, step, p) { let c = L[L.length - 1]; if (!c) { c = [t, p, p, p, p, 0, 0]; L.push(c) } while (c[0] < t) { c = [c[0] + step, c[4], c[4], c[4], c[4], 0, 0]; if (c[0] === t) c[1] = c[2] = c[3] = c[4] = p; L.push(c) } return c }
+function trade(p, sec) { price = p; for (const [L, t, st] of [[S, Math.floor(sec), 1], [M, Math.floor(sec / 60), 1]]) { if (L === M && !ready && !M.length) continue; const c = bar(L, t, st, p); if (c[0] !== t) continue; c[2] = Math.max(c[2], p); c[3] = Math.min(c[3], p); c[4] = p; if (L === S) c[7] = 1 } if (S.length > 4200) S.splice(0, 600); dirty = true }
+function push(q, buy, sec) { const i = buy ? 5 : 6, m = Math.floor(sec / 60); for (let k = S.length - 1; k >= 0 && k > S.length - 6; k--) if (S[k][0] === Math.floor(sec)) { S[k][i] += q; break } for (let k = M.length - 1; k >= 0 && k > M.length - 3; k--) if (M[k][0] === m) { M[k][i] += q; break } }
+function sock(url, hello, on, name) {
+  let n = 0, w, beat; const go = () => { w = new WebSocket(url); let opened = 0; beat = Date.now();
+    w.onopen = () => { opened = Date.now(); if (hello) w.send(JSON.stringify(hello)); if (n && name === 'cb' && ready) history().catch(() => { }) };
+    w.onmessage = e => { beat = Date.now(); if (opened && beat - opened > 2e4) n = 1; on(JSON.parse(e.data)) };
+    w.onclose = () => { n++; setTimeout(go, Math.min(15e3, 700 * 1.7 ** n)) }; w.onerror = () => w.close() }; go();
+  setInterval(() => { if (Date.now() - beat > 25e3 && w.readyState <= 1) { beat = Date.now(); w.close() } }, 5e3);
+}
+let skews = [];
+function start() {
+  sock('wss://ws-feed.exchange.coinbase.com', { type: 'subscribe', product_ids: ['BTC-USD'], channels: ['matches', 'level2_batch', 'heartbeat'] }, m => {
+    if (m.type === 'heartbeat') { skews.push(Date.parse(m.time) - Date.now()); if (skews.length > 9) skews.shift(); skew = [...skews].sort((a, b) => a - b)[skews.length >> 1]; if (Math.abs(skew) < 400) skew = 0; lastCb = Date.now() }
+    else if (m.type === 'match' || m.type === 'last_match') { lastCb = Date.now(); const sec = Date.parse(m.time) / 1e3; if (m.type === 'match') { trade(+m.price, sec); if (Date.now() - lastBn > 15e3) push(+m.size, m.side === 'sell', sec) } else if (!price) price = +m.price }
+    else if (m.type === 'snapshot') { book.b = new Map(m.bids.filter(x => x[0] > price * .99).map(x => [+x[0], +x[1]])); book.a = new Map(m.asks.filter(x => x[0] < price * 1.01 || !price).map(x => [+x[0], +x[1]])) }
+    else if (m.type === 'l2update') for (const [s, p, q] of m.changes) { const B = s === 'buy' ? book.b : book.a; if (+q) B.set(+p, +q); else B.delete(+p) }
+  }, 'cb');
+  sock('wss://data-stream.binance.vision/ws/btcusdt@aggTrade', null, m => { if (m.e === 'aggTrade') { lastBn = Date.now(); push(+m.q, !m.m, m.T / 1e3) } }, 'bn');
+}
+
+/* ---------- the lean ---------- */
+const at = m => { const i = M.length ? m - M[0][0] : -1; return i >= 0 && i < M.length - 1 ? i : null }; // only closed candles count
+function state() {
+  const t = now(), m = Math.floor(t / 60), st = m - m % 15, left = (st + 15) * 60 - t, b = at(st - 1); if (b == null || !price) return null;
+  const target = C.mean4(M[b]), v = C.vol(M, M.length - 2); let known = null;
+  if (left < 60) { const f = (st + 14) * 60, L = S.filter(s => s[0] >= f && s[0] < f + 60); if (L.length) known = L.reduce((a, s) => a + s[4], 0) / L.length }
+  const p = C.chance(price, target, v, left, known); const c = calls.get(st) || {}; if (!c.main || !c.risky) { const r = C.round(M, at, st); for (const w of ['main', 'risky']) if (r?.[w] && !c[w]) { c[w] = r[w]; fresh(w, r[w], t - (st + r[w].k) * 60) } if (c.main) { calls.set(st, c); if (calls.size > 4) calls.delete(calls.keys().next().value) } } bas = kal && kal.st === st && kal.line ? kal.line - target : 0; if (Math.abs(bas) > 150) bas = 0;
+  const mins = left > 60 ? (left - 60) / 60 + 1 / 3 : (left / 60) ** 3 / 3; return { t, st, left, target, v, p, main: c.main, risky: c.risky, k: m - st, move: v * price * Math.sqrt(mins) };
+}
+let snd = null; function fresh(w, c, late) { if (late > 20 || !snd) return; const up = !c.skip && c.up, d = !c.skip && !c.up; [0, .16].forEach((o, i) => { const q = snd.createOscillator(), g = snd.createGain(), t = snd.currentTime + o; q.type = 'triangle'; q.frequency.value = up ? [523, 784][i] : d ? [523, 349][i] : 440; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .5); q.connect(g).connect(snd.destination); q.start(t); q.stop(t + .5) });
+  if (window.speechSynthesis) { const n = Math.round(c.p * 100), s = c.up ? 'Up' : 'Down'; speechSynthesis.speak(new SpeechSynthesisUtterance(w === 'risky' ? `Risky call. ${s}, ${n} percent. Level ${c.level}.` : c.skip ? `Skip this one.` : `${s}, ${n} percent. Worth it up to ${C.fair(c.p)} cents.`)) } }
+const put = (e, v) => { if (e.textContent !== v) e.textContent = v }, html = (e, v) => { if (e._v !== v) { e._v = v; e.innerHTML = v } };
+const share = n => { const L = view, a = M.slice(-n), b = a.reduce((x, c) => x + c[5], 0), s = a.reduce((x, c) => x + c[6], 0); return b + s > 0 ? b / (b + s) : null };
+
+/* ---------- the panel ---------- */
+const emaOf = (L, n) => { const k = 2 / (n + 1); let e = L[0]; return L.map(v => e = v * k + e * (1 - k)) }, sgn = v => v > 0 ? 1 : v < 0 ? -1 : 0;
+function signals(s) { // the four trend signals use closed candles only
+  const c = M.slice(0, -1).map(q => q[4]), Q = M.slice(0, -1).filter(q => q[0] % 15 === 14).map(q => q[4]), a = emaOf(c, 8), b = emaOf(c, 21), a5 = emaOf(Q, 8), b5 = emaOf(Q, 21), n = c.length - 1, m = Q.length - 1, f = share(5);
+  return [['Price vs line', sgn(price - s.target)], ['1m averages', sgn(a[n] - b[n])], ['15m averages', sgn(a5[m] - b5[m])], ['15m slope', sgn(b5[m] - b5[m - 1])], ['1 hour trend', sgn(c[n] - c[n - 60])], ['Order flow', f == null ? 0 : f > .53 ? 1 : f < .47 ? -1 : 0]];
+}
+const cents = v => { v = parseInt(v, 10); return v >= 1 && v <= 99 ? v : null }, W = u => u ? 'Up' : 'Down';
+let typed = 0; // which round the hand-typed prices belong to
+const B = v => usd(v + bas), HIT = { 1: '87%', 2: '70%', 3: '58%' }, RISK = { 1: 'Lower risk', 2: 'Medium risk', 3: 'High risk' }, sg = v => (v < 0 ? '–$' : '+$') + usd(Math.abs(v), 2);
+function panel() {
+  const live = Date.now() - lastCb < 12e3, e = $('#st'); e.className = live ? 'ok' : lastCb ? 'bad' : ''; put(e, live ? 'Live' : lastCb ? 'Reconnecting' : 'Connecting');
+  const s = ready && state(); if (!s) return; if (typed && typed !== s.st) { typed = 0; $('#ku').value = $('#kd').value = '' } const m = s.main, k = s.risky;
+  const up = s.p >= .5, pc = Math.min(99, Math.round(Math.max(s.p, 1 - s.p) * 100)), kl = kal && kal.st === s.st && Date.now() - kal.at < 8e3 ? kal : null, ask = u => kl ? (u ? kl.up : kl.down) : cents($(u ? '#ku' : '#kd').value);
+  put($('#when'), `${hm(s.st).replace(/ [AP]M$/, '')} to ${hm(s.st + 15)}`); put($('#left'), clock(s.left)); const g = (900 - s.left) / 9; $('#bar u').style.width = g + '%'; $('#bar b').style.left = g + '%';
+  let head, tag, num = '', note = '', cls = '', small = '';
+  if (!live) { head = 'HOLD'; tag = 'Feed dropped'; small = 'Calls are paused until the price is back.' }
+  else if (!m) { head = 'WAIT'; tag = 'Reading'; num = pc + '%'; note = `Leaning ${W(up).toLowerCase()}`; small = `The call comes in ${clock((s.st + C.RULE.main) * 60 - s.t)}, with 13:00 left.` }
+  else { const w = W(m.up).toUpperCase(); num = Math.round(m.p * 100) + '%'; if (m.skip) { head = 'SKIP'; tag = 'No call'; note = `Leaned ${w}`; small = `Skipped at ${hm(s.st + m.k)}. Neither side reached 65%.` } else { head = w; cls = m.up ? 'up' : 'down'; tag = 'The call'; note = `Called ${hm(s.st + m.k)}`; small = up === m.up ? `Worth it up to ${C.fair(m.up ? s.p : 1 - s.p)}¢ right now.` : 'It has flipped since the call.' } }
+  const say = $('#say'); put(say, head); say.className = cls; $('#call').className = 'card ' + cls; put($('#tag'), tag); put($('#pc'), num); $('#pc').className = cls; put($('#note'), note); put($('#sub'), small); document.title = `${head} ${clock(s.left)}`;
+  const d = price - s.target, dl = $('#dl'); put($('#px'), '$' + usd(price + bas, 2)); put(dl, sg(d)); dl.className = d >= 0 ? 'up' : 'down'; put($('#beat'), (bas ? '$' : 'about $') + usd(s.target + bas, 2)); html($('#dist'), `<b class="${d >= 0 ? 'up' : 'down'}">$${usd(Math.abs(d), 2)}</b> ${d >= 0 ? 'above' : 'below'} the price to beat`);
+  if (!k || !live) html($('#rk'), `<p><b>Comes with 10:00 left</b><b class="cu">${live ? 'in ' + clock((s.st + C.RULE.risky) * 60 - s.t) : ''}</b></p><p class="soft">Where the bot leans, with a risk level from 1 to 3.</p>`);
+  else { const c = k.up ? 'up' : 'down'; html($('#rk'), `<p><b class="${c} rc">${k.up ? '↑' : '↓'} ${W(k.up).toUpperCase()} ${Math.round(k.p * 100)}%</b><span class="lv l${k.level}"><i></i><i></i><i></i> Level ${k.level}</span></p><p>${RISK[k.level]}. Level ${k.level} calls were right ${HIT[k.level]} of the time.</p><p class="soft">Read at ${hm(s.st + k.k)}. ${m && !m.skip && m.up !== k.up ? 'It disagrees with the main call.' : 'It doesn’t count in the last 10.'}</p>`) }
+  $('#klive').hidden = !kl; $('#kman').hidden = !!kl; put($('#ksrc'), kl ? 'live' : server ? 'waiting' : 'type it in'); if (kl) { put($('#kp .up'), `UP ${kl.up}¢`); put($('#kp .down'), `${kl.down}¢ DOWN`); $('#ks u').style.width = cl(kl.up / (kl.up + kl.down) * 100, 0, 100) + '%' }
+  const side = m && !m.skip ? m.up : k ? k.up : up, h = side ? s.p : 1 - s.p, cost = ask(side), fair = C.fair(h), sd = W(side); put($('#kv'), cost == null ? 'Type the prices you see on Kalshi and the bot checks them.' : cost <= fair ? `${sd} at ${cost}¢ is a fair price. Worth it up to ${fair}¢.` + (h * 100 - cost >= 10 ? ' Careful: with a gap this big, Kalshi was usually the better guess.' : '') : `${sd} at ${cost}¢ is too expensive. Worth it up to ${fair}¢.`); $('#kv').className = cost == null ? 'soft' : cost <= fair ? 'up' : 'down';
+  put($('#c1'), `${W(up).toUpperCase()} ${pc}%`); $('#c1').className = up ? 'up' : 'down'; const edge = cost == null ? null : Math.round(h * 100 - cost); put($('#c2'), edge == null ? '–' : (edge > 0 ? '+' : edge < 0 ? '–' : '') + Math.abs(edge) + '¢'); $('#c2').className = edge > 0 ? 'up' : edge < 0 ? 'down' : ''; put($('#c3'), '$' + usd(s.move));
+  if (Math.floor(s.t) !== panel.s) { panel.s = Math.floor(s.t); const g = signals(s), n = g.filter(x => x[1] === (side ? 1 : -1)); html($('#sig'), `<b class="${side ? 'up' : 'down'}">${n.length} of ${g.length} signals say ${sd.toUpperCase()}</b>`); html($('#sl'), g.map(x => `<li><span>${x[0]}</span><b class="${x[1] > 0 ? 'up' : x[1] < 0 ? 'down' : 'soft'}">${x[1] > 0 ? '▲' : x[1] < 0 ? '▼' : '–'}</b></li>`).join('')) }
+}
+/* ---------- Kalshi's own price: only when the page is opened through Fifteen.py, because Kalshi turns web pages away ---------- */
+const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+async function kalshi() { if (local && !document.hidden) try { const r = await fetch('/kalshi', { signal: AbortSignal.timeout(6000) }), d = await r.json(); server = true; if (d.close && d.up > 0 && d.down > 0) kal = { st: Math.round(d.close / 60) - 15, up: d.up, down: d.down, line: d.line, at: Date.now() } } catch { } setTimeout(kalshi, 1500) }
+
+/* ---------- your trades: kept in this browser only ---------- */
+let T = []; try { T = JSON.parse(localStorage.getItem('fifteen-trades') || '[]') } catch { } const keep = () => { try { localStorage.setItem('fifteen-trades', JSON.stringify(T)); return true } catch { return false } };
+const net = t => { const f = Math.ceil(7 * t.n * t.c / 100 * (1 - t.c / 100) - 1e-9) / 100; return (t.res === t.side ? t.n * (100 - t.c) : -t.n * t.c) / 100 - f }, money = v => (v < 0 ? '–$' : '+$') + usd(Math.abs(v), 2);
+$('#got form').onsubmit = e => { e.preventDefault(); const s = state(), c = cents($('#lc').value), n = parseInt($('#ln').value, 10), m = $('#lm'); if (!s) return; if (c == null) return m.textContent = 'Enter a price from 1 to 99 cents.'; if (!(n > 0 && n < 1e6)) return m.textContent = 'Enter how many contracts you bought.'; T.unshift({ id: Date.now(), st: s.st, side: +$('#ls').value, c, n, bot: Math.round((+$('#ls').value > 0 ? s.p : 1 - s.p) * 100) }); m.textContent = keep() ? '' : 'This browser won’t save it, so it will be gone when you close the page.'; $('#lc').value = ''; trades() };
+$('#mine').onclick = e => { const b = e.target.closest('[data-del]'); if (b) { T = T.filter(t => t.id !== +b.dataset.del); keep(); trades() } };
+function trades() {
+  const done = T.filter(t => t.res), sum = done.reduce((a, t) => a + net(t), 0), w = done.filter(t => t.res === t.side).length; put($('#tot'), done.length ? `${money(sum)} so far` : '');
+  html($('#mine'), T.length ? `<p>${done.length ? `${w} of ${done.length} won. <b class="${sum < 0 ? 'down' : 'up'}">${money(sum)}</b> after fees.` : 'Results show up when the round ends.'}</p><table><tr><th>Round</th><th>Side</th><th>Paid</th><th>Bot said</th><th>Result</th><th></th></tr>${T.slice(0, 30).map(t => `<tr><td>${hm(t.st)}</td><td class="${t.side > 0 ? 'up' : 'down'}">${W(t.side > 0)}</td><td>${t.n} at ${t.c}¢</td><td>${t.bot}%</td><td>${t.res ? `<b class="${net(t) < 0 ? 'down' : 'up'}">${money(net(t))}</b>` : 'open'}</td><td><button data-del="${t.id}" class="soft" aria-label="Remove this trade">Remove</button></td></tr>`).join('')}</table>` : '<p>Nothing yet. When you buy on Kalshi, log the price here and the bot keeps score for you, fees included.</p>');
+}
+async function settle() { const m = now() / 60; let ch = false; for (const t of T) if (!t.res && m > t.st + 15.3) { if (server) try { const d = await (await fetch('/result?close=' + (t.st + 15) * 60)).json(); if (d.result === 'yes' || d.result === 'no') { t.res = d.result === 'yes' ? 1 : -1; ch = true; continue } } catch { } if (!server || m > t.st + 25) { const a = at(t.st - 1), b = at(t.st + 14); if (a != null && b != null) { t.res = C.mean4(M[b]) >= C.mean4(M[a]) ? 1 : -1; ch = true } } } if (ch) { keep(); trades() } }
+function slow() { // once a second
+  if (!ready) return; const R = [[1, 'Last minute'], [5, '5 minutes'], [15, '15 minutes'], [60, '1 hour']]; if (!$('.fl')) $('#flow').innerHTML = R.map(r => `<div class="fl"><span>${r[1].replace('Last minute', '1 minute')}</span><i><u></u></i><b></b></div>`).join('');
+  $$('.fl').forEach((e, i) => { const s = share(R[i][0]); e.querySelector('u').style.width = (s ?? .5) * 100 + '%'; put(e.querySelector('b'), s == null ? '–' : Math.round(s * 100) + '%') });
+  const best = (B, ok) => { let b = null, t = 0; for (const [p, q] of B) if (ok(p)) { t += q; const k = Math.round(p / 10) * 10; (best.m ||= new Map).set(k, (best.m.get(k) || 0) + q) } for (const [k, q] of best.m || []) if (!b || q > b[1]) b = [k, q]; best.m = null; return [b, t] };
+  const [bw, bt] = best(book.b, p => p > price - 150 && p <= price + 5), [aw, at_] = best(book.a, p => p < price + 150 && p >= price - 5); walls = bw && aw ? { b: bw, a: aw } : null;
+  if (walls) put($('#book'), `Waiting orders within $150: ${bt.toFixed(1)} BTC to buy, ${at_.toFixed(1)} to sell. Biggest buy sits near $${B(bw[0])}, biggest sell near $${B(aw[0])}.`);
+  // orders waiting on Coinbase, in ten-dollar steps either side of price
+  if (walls) { const q = {}, c0 = Math.floor(price / 10) * 10; for (const [B, s] of [[book.b, 1], [book.a, -1]]) for (const [p, n] of B) { const k = (Math.floor(p / 10) * 10 - c0) / 10; if (Math.abs(k) <= 14) (q[k] ||= [0, 0])[s > 0 ? 0 : 1] += n } const top = Math.max(...Object.values(q).map(v => Math.max(...v)), .1); let o = ''; for (let k = -14; k <= 14; k++) { const v = q[k] || [0, 0]; o += `<i title="$${usd(c0 + k * 10)}: ${(v[0] + v[1]).toFixed(2)} BTC"><u style="height:${v[1] / top * 100}%"></u><b style="height:${v[0] / top * 100}%"></b></i>` } html($('#dep'), o); put($('#d0'), '$' + B(c0 - 140)); put($('#d1'), B(price)); put($('#d2'), '$' + B(c0 + 150)) }
+  const row = z => { const d = z.side > 0 ? price - z.hi : z.lo - price; return `<tr><td class="${z.side > 0 ? 'dm' : 's'}">${z.side > 0 ? 'Demand' : 'Supply'}</td><td>${B(z.lo)} – ${B(z.hi)}</td><td>${d <= 0 ? 'price is here' : '$' + usd(d)}</td><td class="soft">${z.tests ? 'tested ' + (z.tests > 1 ? z.tests + ' times' : 'once') : 'untested'}</td></tr>` };
+  const up = Z.filter(z => z.side < 0).sort((a, b) => a.lo - b.lo).slice(0, 3).reverse(), dn = Z.filter(z => z.side > 0).sort((a, b) => b.hi - a.hi).slice(0, 3); html($('#lv tbody'), up.map(row).join('') + `<tr class="now"><td>Now</td><td>${B(price)}</td><td></td><td></td></tr>` + dn.map(row).join('') || '');
+}
+function past() {
+  const m = Math.floor(now() / 60), st = m - m % 15, L = []; let sk = 0, n = 0; for (let k = 1; k <= 70; k++) { const r = C.round(M, at, st - k * 15); if (!r || r.end == null || !r.main) break; n++; const c = calls.get(r.start)?.main || r.main; if (c.skip) sk++; else L.unshift([r.start, c.up, c.up === r.up]) } if (!n) return; const T10 = L.slice(-10);
+  html($('#ten'), T10.map(r => `<i class="${r[2] ? '' : 'x'}" title="${hm(r[0])}: called ${W(r[1]).toLowerCase()}, ${r[2] ? 'right' : 'wrong'}">${r[2] ? '✓' : '✕'}</i>`).join('')); put($('#rec'), `${L.filter(r => r[2]).length} of ${L.length} right since ${hm(st - n * 15)}, ${sk} skipped`);
+}
+
+/* ---------- the chart ---------- */
+const cv = $('#cv'), x = cv.getContext('2d'), K = { up: '#2ee6a0', down: '#ff4d6d', ink: '#f6f1e8', soft: '#a39c90', line: '#241f19', cu: '#ffb347' };
+let lo = 0, hi = 0;
+function chart() {
+  const W = cv.clientWidth, H = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 2.5); if (!W || !ready) return; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r) } x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
+  const R = W < 600 ? 62 : 76, fh = Math.max(54, H * .15), bot = H - fh - 30, top = 14, pw = W - R, sm = view < 60, step = sm ? view : view / 60, all = view === 1 ? S : view === 60 ? M : group(sm ? S : M, step), cw = cl((view === 1 ? Math.max(3.2, pw / 330) : Math.max(5.5, pw / 130)) * zoom, 1.6, 40), n = Math.min(all.length, Math.floor((pw - 26) / cw)), L = all.slice(-n); if (!L.length) return; const cc = all.map(c => c[4]), E = showE && all.length > 30 ? [[emaOf(cc, 8).slice(-n), K.ink], [emaOf(cc, 21).slice(-n), '#9d7bff']] : [], vh = Math.max(...L.map(c => c[2])), vl = Math.min(...L.map(c => c[3]));
+  const m = Math.floor(now() / 60), st = m - m % 15, b = at(st - 1), target = b == null ? null : C.mean4(M[b]); let a = 1e12, z = 0; for (const c of L) { a = Math.min(a, c[3]); z = Math.max(z, c[2]) } if (target) { a = Math.min(a, target); z = Math.max(z, target) } const pad = Math.max((z - a) * .1, 6); a -= pad; z += pad; if (!lo || still || Math.abs(hi - z) + Math.abs(lo - a) > (z - a) * 1.5) { lo = a; hi = z } else { lo += (a - lo) * .25; hi += (z - hi) * .25; if (Math.abs(lo - a) + Math.abs(hi - z) > (z - a) * .002) dirty = true }
+  const Y = p => top + (hi - p) / (hi - lo) * (bot - top), X = i => pw - 14 - (L.length - 1 - i) * cw, xt = t => X((t - L[0][0]) / step), px = v => Math.round(v) + .5; x.font = '500 13px "Geist Mono",ui-monospace,Consolas,monospace'; x.textBaseline = 'middle';
+  // price lines
+  const raw = (hi - lo) / 6, mag = 10 ** Math.floor(Math.log10(raw)), gs = [1, 2, 5, 10].map(k => k * mag).find(k => k >= raw); x.lineWidth = 1; for (let p = Math.ceil((lo + bas) / gs) * gs - bas; p < hi; p += gs) { x.strokeStyle = K.line; x.beginPath(); x.moveTo(0, px(Y(p))); x.lineTo(pw, px(Y(p))); x.stroke(); x.fillStyle = K.soft; x.fillText(B(p), pw + 8, Y(p)) }
+  // rounds
+  const u = sm ? 60 : 1; x.fillStyle = K.soft; const mpp = step * (sm ? 1 / 60 : 1) / cw, ev = [1, 2, 5, 15, 30, 60, 120, 240, 480].find(v => v / mpp > 78) || 1440; for (let t = Math.ceil(L[0][0] / u / ev) * ev; t * u <= L[L.length - 1][0]; t += ev) { const X0 = xt(t * u); if (X0 < 0) continue; const q = t % 15 === 0; x.strokeStyle = q && view < 300 ? '#4a4034' : K.line; x.beginPath(); x.moveTo(px(X0), 0); x.lineTo(px(X0), H - 24); x.stroke(); if (X0 > 28 && X0 < pw - 28) { x.textAlign = 'center'; x.fillText(hm(t), X0, H - 12); x.textAlign = 'left' } }
+  if (target) { const a0 = Math.max(0, xt(st * u)), y = Y(target); x.globalAlpha = .1; x.fillStyle = K.up; x.fillRect(a0, 0, pw - a0, y); x.fillStyle = K.down; x.fillRect(a0, y, pw - a0, bot - y); x.globalAlpha = 1 }
+  // levels
+  const tags = []; let away = { 1: null, '-1': null }; for (const s of showZ ? Z : []) { const c = s.side > 0 ? K.up : K.down, y0 = Y(s.hi), y1 = Y(s.lo); if (y1 < top || y0 > bot) { const o = away[s.side], d = s.side > 0 ? price - s.hi : s.lo - price; if (!o || d < o[1]) away[s.side] = [s, d]; continue } const xs = Math.max(0, xt(s.t * u)), t0 = Math.max(y0, 0), t1 = Math.min(y1, bot); x.globalAlpha = t1 - t0 > (bot - top) * .3 ? .07 : .17; x.fillStyle = c; x.fillRect(xs, t0, pw - xs, Math.max(3, t1 - t0)); x.globalAlpha = .75; x.fillRect(xs, s.side > 0 ? t0 : Math.max(3, t1) - 1.5, pw - xs, 1.5); x.globalAlpha = 1; tags.push([s.side > 0 ? 'Demand' : 'Supply', c, cl(s.side > 0 ? t0 + 12 : t1 - 12, top + 8, bot - 10), xs]) }
+  // candles and, underneath, bought minus sold
+  for (const [v, s, c] of [[vh, 'High', K.up], [vl, 'Low', K.down]]) { x.strokeStyle = c; x.globalAlpha = .55; x.setLineDash([2, 5]); x.beginPath(); x.moveTo(0, px(Y(v))); x.lineTo(pw, px(Y(v))); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; x.fillStyle = c; x.fillText(`${s} ${B(v)}`, pw * .4, Y(v) + (s === 'High' ? -9 : 10)) }
+  const bw = Math.max(1, cw * .68), f0 = bot + fh / 2 + 4; let fm = 0; for (const c of L) fm = Math.max(fm, Math.abs(c[5] - c[6])); const fs = L.map(c => Math.abs(c[5] - c[6])).sort((p, q) => p - q), cap = Math.max(fs[Math.floor(fs.length * .97)], fm * .15) || 1;
+  if (line) { const gr = x.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, '#ffb34738'); gr.addColorStop(1, '#ffb34700'); x.beginPath(); L.forEach((c, i) => i ? x.lineTo(X(i), Y(c[4])) : x.moveTo(X(i), Y(c[4]))); x.strokeStyle = K.cu; x.lineWidth = 2; x.stroke(); x.lineTo(X(L.length - 1), bot); x.lineTo(X(0), bot); x.fillStyle = gr; x.fill(); x.lineWidth = 1 }
+  L.forEach((c, i) => { const X0 = X(i), g = c[4] >= c[1], y0 = Y(Math.max(c[1], c[4])), y1 = Y(Math.min(c[1], c[4])); if (X0 < -cw) return; x.fillStyle = g ? K.up : K.down; if (!line) x.fillRect(X0 - .5, Y(c[2]), 1, Math.max(1, Y(c[3]) - Y(c[2]))); if (!line) x.fillRect(X0 - bw / 2, y0, bw, Math.max(1.2, y1 - y0)); const d = (c[5] - c[6]) / cap, h = Math.min(1, Math.abs(d)) * (fh / 2 - 6); if (h > .4) { x.fillStyle = d > 0 ? K.up : K.down; x.globalAlpha = .85; x.fillRect(X0 - bw / 2, d > 0 ? f0 - h : f0, bw, h); x.globalAlpha = 1 } });
+  for (const [e, c] of E) { x.strokeStyle = c; x.globalAlpha = .8; x.lineWidth = 1.6; x.beginPath(); e.forEach((v, i) => i ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v))); x.stroke(); x.globalAlpha = 1; x.lineWidth = 1 }
+  x.strokeStyle = '#4a4034'; x.beginPath(); x.moveTo(0, px(f0)); x.lineTo(pw, px(f0)); x.moveTo(px(pw), 0); x.lineTo(px(pw), H - 24); x.stroke();
+  const chip = (s, X0, y, bg, fg, al = 'left') => { x.font = '700 13px "Geist Mono",ui-monospace,Consolas,monospace'; const w = x.measureText(s).width + 14; if (al === 'right') X0 -= w; x.fillStyle = bg; x.beginPath(); x.roundRect(X0, y - 11, w, 22, 5); x.fill(); x.fillStyle = fg; x.fillText(s, X0 + 7, y + .5); return w };
+  x.fillStyle = K.soft; x.fillText(pw < 500 ? 'Bought minus sold' : 'Bought minus sold, each candle', 10, bot + 12);
+  for (const [s, c, y, xs] of tags) { x.fillStyle = c; x.font = '700 13px "Geist Mono",ui-monospace,Consolas,monospace'; x.textAlign = 'right'; x.fillText(s, pw - 10, y); x.textAlign = 'left' }
+  if (away[-1]) chip(`Supply ${B(away[-1][0].lo)}, $${usd(away[-1][1])} up`, 10, 16, '#3a1620', K.down); if (away[1]) chip(`Demand ${B(away[1][0].hi)}, $${usd(away[1][1])} down`, 10, bot - 14, '#0f3324', K.up);
+  if (target) { const y = Y(target); x.strokeStyle = K.cu; x.lineWidth = 2; x.beginPath(); x.moveTo(0, y); x.lineTo(pw, y); x.stroke(); x.setLineDash([]); x.lineWidth = 1; const yp = Y(price), yy = Math.abs(yp - y) < 23 ? (y > yp ? yp + 23 : yp - 23) : y; chip(B(target), pw + 2, yy, K.cu, '#120d08'); chip('Price to beat', pw - 8, y + (yp > y ? -15 : 15), K.cu, '#120d08', 'right') }
+  { const y = Y(price); x.strokeStyle = K.ink; x.globalAlpha = .5; x.beginPath(); x.moveTo(X(L.length - 1), px(y)); x.lineTo(pw, px(y)); x.stroke(); x.globalAlpha = 1; chip(B(price), pw + 2, y, K.ink, '#120d08') }
+  if (hover && hover[0] < pw && hover[1] < H - 24) { const i = cl(Math.round(L.length - 1 - (pw - 14 - hover[0]) / cw), 0, L.length - 1), c = L[i]; x.strokeStyle = K.soft; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(px(X(i)), 0); x.lineTo(px(X(i)), H - 24); if (hover[1] < bot) { x.moveTo(0, px(hover[1])); x.lineTo(pw, px(hover[1])) } x.stroke(); x.setLineDash([]); if (hover[1] < bot) chip(B(hi - (hover[1] - top) / (bot - top) * (hi - lo)), pw + 2, hover[1], '#4a4034', K.ink); const T = new Date(c[0] * (sm ? 1e3 : 6e4)).toLocaleTimeString([], sm ? {} : { hour: 'numeric', minute: '2-digit' }); put($('#hov'), `${T}  open ${B(c[1])}, high ${B(c[2])}, low ${B(c[3])}, close ${B(c[4])}`) } else put($('#hov'), 'Coinbase');
+}
+const cl = (v, a, b) => Math.min(b, Math.max(a, v));
+function group(A, n) { const o = []; for (const c of A) { const t = c[0] - c[0] % n, l = o[o.length - 1]; if (l && l[0] === t) { l[2] = Math.max(l[2], c[2]); l[3] = Math.min(l[3], c[3]); l[4] = c[4]; l[5] += c[5]; l[6] += c[6] } else o.push([t, ...c.slice(1, 7)]) } return o }
+$$('[data-v]').forEach(b => b.onclick = () => { view = +b.dataset.v; lo = 0; dirty = true; $$('[data-v]').forEach(o => o.setAttribute('aria-pressed', o === b)) });
+$('#zi').onclick = () => { zoom = Math.min(5, zoom * 1.35); dirty = true }; $('#zo').onclick = () => { zoom = Math.max(.35, zoom / 1.35); dirty = true };
+$('#zr').onclick = () => { zoom = 1; dirty = true }; $$('[data-l]').forEach(b => b.onclick = () => { line = b.dataset.l === '1'; dirty = true; $$('[data-l]').forEach(o => o.setAttribute('aria-pressed', o === b)) });
+$('#ema').onclick = e => { showE = !showE; e.currentTarget.setAttribute('aria-pressed', showE); dirty = true }; $('#lev').onclick = e => { showZ = !showZ; e.currentTarget.setAttribute('aria-pressed', showZ); dirty = true }; $$('#kman input').forEach(i => i.oninput = () => { typed = state()?.st || 0; panel() });
+cv.onpointermove = e => { const r = cv.getBoundingClientRect(); hover = [e.clientX - r.left, e.clientY - r.top]; dirty = true }; cv.onpointerleave = () => { hover = null; dirty = true }; addEventListener('resize', () => dirty = true);
+$('#snd').onclick = async e => { const b = e.currentTarget; if (snd) { snd.close(); snd = null } else { snd = new AudioContext(); await snd.resume() } b.setAttribute('aria-pressed', !!snd); b.textContent = snd ? 'Voice on' : 'Voice off' };
+
+/* ---------- running ---------- */
+let was = 0, sec = 0, min = 0; function frame(t) { const dt = Math.min(.05, (t - was) / 1e3 || 0); was = t; if (dirty && t - (frame.c || 0) > 60) { dirty = false; frame.c = t; chart() } requestAnimationFrame(frame) } requestAnimationFrame(frame);
+setInterval(() => { const n = now(); if (ready) { bar(S, Math.floor(n), 1, price); const k = M.length; bar(M, Math.floor(n / 60), 1, price); if (M.length !== k) { levels(); past(); if (M.length > 1500) M.splice(0, 60) } } panel(); if (Math.floor(n) !== sec) { sec = Math.floor(n); slow(); dirty = true; if (sec % 8 === 0) settle() } }, 250);
+trades(); kalshi(); start(); (async () => { for (let k = 0; ; k++) try { await history(); break } catch (e) { console.warn('history', e); $('#sub').textContent = 'Couldn’t load the price history. Trying again.'; await new Promise(r => setTimeout(r, Math.min(20e3, 2e3 * (k + 1)))) } })();
+// every five minutes the minutes built here are checked against Coinbase's own
+setInterval(() => { if (!document.hidden) history().catch(() => { }) }, 3e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && ready) history().catch(() => { }) });
+</script></body></html>
