@@ -1,4 +1,4 @@
-/* Fifteen relay. Kalshi doesn't let web pages read its public prices, so this passes them along to one page.
+/* Market Sniper relay. Kalshi doesn't let web pages read its public prices, so this passes them along to one page.
    It is read-only: no login, no keys, nothing stored, and it can only ask Kalshi the four questions below. */
 const API = 'https://api.elections.kalshi.com/trade-api/v2/markets', PAGE = 'https://demonfuel14-prog.github.io';
 const COINS = ['BTC', 'ETH', 'XRP', 'BNB', 'ZEC'], saved = new Map();
@@ -23,7 +23,7 @@ const routes = {
 export default {
   async fetch(req) {
     const u = new URL(req.url), from = req.headers.get('Origin'), h = { 'content-type': 'application/json', 'cache-control': 'no-store', vary: 'Origin', ...(from === PAGE ? { 'access-control-allow-origin': PAGE } : {}) };
-    if (req.method !== 'GET' || !Object.hasOwn(routes, u.pathname)) return new Response('Fifteen relay', { status: 404 }); if (from && from !== PAGE) return new Response('Not from here', { status: 403 });
+    if (req.method !== 'GET' || !Object.hasOwn(routes, u.pathname)) return new Response('Market Sniper relay', { status: 404 }); if (from && from !== PAGE) return new Response('Not from here', { status: 403 });
     const c = (u.searchParams.get('coin') || 'BTC').toUpperCase(); try { return new Response(JSON.stringify(await routes[u.pathname](COINS.includes(c) ? c : 'BTC', u.searchParams)), { headers: h }) } catch (e) { return new Response(JSON.stringify({ error: String(e.message || e).slice(0, 80) }), { status: 502, headers: h }) }
   }
 };

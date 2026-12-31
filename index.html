@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0a0705"><title>Fifteen</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234c97fa'/%3E%3Cpath d='M16 5v11h11' stroke='%23070c13' stroke-width='4.5' fill='none'/%3E%3C/svg%3E">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#050b18"><title>Market Sniper</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234c97fa'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23070c13' stroke-width='3'/%3E%3Cpath d='M16 4.5v7M16 20.5v7M4.5 16h7M20.5 16h7' stroke='%23070c13' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23070c13'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;900&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#e8eef6;--soft:#9aa8bd;--up:#2ee6a0;--down:#ff4d6d;--cu:#4c97fa;--or:#346ffa;--card:#0a1222;--in:#101b30;--line:#1f2f4a;--m:"Geist Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
@@ -9,7 +9,7 @@ body{color:var(--ink);font:400 15px/1.45 Geist,"Segoe UI",Arial,sans-serif;-webk
 button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--cu);outline-offset:2px}h2{font-size:15.5px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.cu{color:var(--cu)}.soft{color:var(--soft)}.mono,b.up,b.down{font-family:var(--m)}
 .card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(150deg,#4292fa99,#1a293d 30%,#1a293d 70%,#4279fa77) border-box;border:1.5px solid transparent;border-radius:18px;box-shadow:0 0 34px #346ffa14}
 #call.up{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,#2ee6a0,#1b4a38 45%,#2ee6a066) border-box;color:inherit;box-shadow:0 0 40px #2ee6a01f}#call.down{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,#ff4d6d,#54202c 45%,#ff4d6d66) border-box;color:inherit;box-shadow:0 0 40px #ff4d6d1f}
-header{display:flex;align-items:center;gap:10px 22px;padding:12px 18px;flex-wrap:wrap}#logo{font-weight:900;font-size:21px;letter-spacing:-.03em;display:flex;gap:9px;align-items:center}#logo svg{width:26px;height:26px}
+header{display:flex;align-items:center;gap:10px 22px;padding:12px 18px;flex-wrap:wrap}#logo{white-space:nowrap;font-weight:900;font-size:21px;letter-spacing:-.03em;display:flex;gap:9px;align-items:center}#logo svg{width:26px;height:26px}
 #tw{display:flex;align-items:center;gap:12px;margin-inline:auto}#ten{display:flex;gap:6px}#ten i{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font:700 15px/1 Arial;background:linear-gradient(#3df0ad,#1fbf86);color:#062a1c;font-style:normal}#ten i.x{background:linear-gradient(#ff6b85,#d92f50);color:#2b030b}#ten i:last-child{outline:2px solid var(--ink);outline-offset:2px}#rec{font-size:14px}
 .pill{min-height:36px;padding:0 13px;border-radius:9px;font:500 14px var(--m);color:var(--ink)}.pill:hover{background:#1f2f4a}.seg{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--in)}.pill[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--or),0 0 14px #346ffa55;background:#0a182a;color:#a8cdfd}
 #grid{display:grid;grid-template-columns:352px minmax(0,1fr);gap:14px;align-items:stretch}#call{padding:16px;display:grid;gap:13px;align-content:start}
@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14.5px}td,th{
 @media (orientation:landscape) and (min-width:560px) and (max-height:599px),(orientation:landscape) and (min-width:560px) and (max-width:900px){:root{--L:clamp(256px,38vw,340px);--sl:max(9px,env(safe-area-inset-left));--sr:max(9px,env(safe-area-inset-right))}header,#board{position:absolute;top:0;left:var(--sl);width:var(--L)}#call{padding:13px;gap:11px}#board{display:flex;overflow-x:auto;margin:0;padding:3px}header{padding:11px 14px}#ten{gap:4px}#ten i{width:20px;height:20px;border-radius:6px;font-size:12px}#left{font-size:31px}#left+span{font-size:12px!important;white-space:nowrap}#when{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#say{font-size:46px}#say.scan{font-size:30px}#pc{font-size:30px}#risk h2{font-size:16px}.nt{font-size:12px;padding:3px 7px}#risk,.box{padding:11px}#kp{font-size:18px}.rc{font-size:17px}.lv{gap:4px;font-size:13px}.lv i{width:13px}
 #main{top:9px;bottom:max(9px,env(safe-area-inset-bottom));right:var(--sr);left:calc(var(--sl) + var(--L) + 9px);padding-top:9px;border-radius:14px}#hd{flex-wrap:nowrap;gap:18px;padding:0 12px 7px;white-space:nowrap}#hd b{font-size:16px}#hd span.l{font-size:12px}#dist,#hov{display:none}#ct{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 12px 8px;gap:6px}#ct .seg{flex:none;padding:2px;border-radius:10px}#ct .pill{min-height:30px;padding:0 9px;font-size:13px}}
 </style></head><body>
-<header class="card"><div id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4c97fa"/><path d="M16 5v11h11" stroke="#070c13" stroke-width="4.5" fill="none"/></svg>Fifteen</div><div id="tw"><span class="mono soft">Last 10</span><div id="ten"></div><span id="rec" class="soft"></span></div><button class="pill" id="snd" aria-pressed="false">Voice off</button></header>
+<header class="card"><div id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4c97fa"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="#070c13" stroke-width="3"/><path d="M16 4.5v7M16 20.5v7M4.5 16h7M20.5 16h7" stroke="#070c13" stroke-width="3"/><circle cx="16" cy="16" r="1.8" fill="#070c13"/></svg>Market Sniper</div><div id="tw"><span class="mono soft">Last 10</span><div id="ten"></div><span id="rec" class="soft"></span></div><button class="pill" id="snd" aria-pressed="false">Voice off</button></header>
 <nav id="board" aria-label="All five coins"><a class="card" data-c="BTC" href="?coin=BTC"><span>Bitcoin</span><b>…</b><small></small></a><a class="card" data-c="ETH" href="?coin=ETH"><span>Ethereum</span><b>…</b><small></small></a><a class="card" data-c="XRP" href="?coin=XRP"><span>XRP</span><b>…</b><small></small></a><a class="card" data-c="BNB" href="?coin=BNB"><span>BNB</span><b>…</b><small></small></a><a class="card" data-c="ZEC" href="?coin=ZEC"><span>Zcash</span><b>…</b><small></small></a></nav>
 <div id="grid"><div id="call" class="card">
 <div class="row" style="justify-content:start"><b data-n style="font-size:17px">Bitcoin</b><span id="when"></span><span id="st" role="status">Connecting</span></div>
@@ -91,12 +91,12 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14.5px}td,th{
 
   const fair = p => Math.min(90, most(p));
 
-  function scan(C, K, n, max) {
-    let Z = []; for (let i = n + 4; i < C.length; i++) {
+  function scan(C, K, n, max, len) {
+    let Z = []; for (let i = n + len + 1; i < C.length; i++) {
       const c = C[i]; let a = 0; for (let k = i - n; k < i; k++) a += C[k][2] - C[k][3]; a /= n; if (!(a > c[4] * 2e-5)) continue;
       Z = Z.filter(z => z.side > 0 ? c[3] >= z.lo : c[2] <= z.hi); // traded through the far side: broken, gone for good
       for (const z of Z) if (c[3] <= z.hi && c[2] >= z.lo) { if (!z.inn) z.tests++; z.inn = true } else z.inn = false;
-      for (const s of [1, -1]) for (let L = 1; L <= 3; L++) {
+      for (const s of [1, -1]) for (let L = 1; L <= len; L++) {
         const f = C[i - L + 1], b = C[i - L]; if (s * (c[4] - f[1]) < K * a || s * (c[4] - c[1]) <= 0) continue; let lo, hi;
         if (s > 0) { lo = Math.min(b[3], f[3]); hi = Math.min(Math.max(b[1], b[4], lo + .3 * a), lo + max * a); if (c[4] <= hi) continue } else { hi = Math.max(b[2], f[2]); lo = Math.max(Math.min(b[1], b[4], hi - .3 * a), hi - max * a); if (c[4] >= lo) continue }
         const hits = z => z.side === s && z.lo <= hi && z.hi >= lo; if (Z.some(z => hits(z) && z.t >= b[0])) break;
@@ -105,10 +105,29 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14.5px}td,th{
     }
     return Z;
   }
-  /* Supply and demand: the small candle that price left in a hurry, within three candles. Read from the one-minute
-     candles for the newest and the five-minute ones for the older. Where two overlap the newer stays. The nearest three a side */
+  // swing highs and lows price has not been back through, however slowly it left them
+  function swings(C, w, far, n) {
+    const Z = []; for (const s of [1, -1]) {
+      let run = s * 1e12, best = 0; for (let j = C.length - 1; j >= n; j--) {
+        const c = C[j], e = s > 0 ? c[3] : c[2], o = s > 0 ? c[2] : c[3];
+        if (s * (run - e) >= 0) {
+          let ok = j + 1 < C.length && best, a = 0; for (let k = Math.max(0, j - w); ok && k <= Math.min(C.length - 1, j + w); k++) if (s * ((s > 0 ? C[k][3] : C[k][2]) - e) < 0) ok = false;
+          for (let k = j - n; k < j; k++) a += C[k][2] - C[k][3]; a /= n;
+          if (ok && a > e * 2e-5 && s * (best - e) >= far * a) { const h = Math.min(Math.max(s * ((s > 0 ? Math.min(c[1], c[4]) : Math.max(c[1], c[4])) - e), .3 * a), a); Z.push(s > 0 ? { lo: e, hi: e + h, side: 1, t: c[0], tests: 0 } : { lo: e - h, hi: e, side: -1, t: c[0], tests: 0 }) }
+          run = e
+        }
+        best = best ? (s > 0 ? Math.max(best, o) : Math.min(best, o)) : o;
+      }
+    }
+    return Z;
+  }
+  const by15 = F => { const o = []; for (const c of F) { const t = c[0] - c[0] % 15, l = o[o.length - 1]; if (l && l[0] === t) { l[2] = Math.max(l[2], c[2]); l[3] = Math.min(l[3], c[3]); l[4] = c[4] } else o.push([t, c[1], c[2], c[3], c[4]]) } return o };
+  /* Supply and demand: the candle price left from on a strong push, read from the one, five and fifteen-minute candles,
+     and the swing highs and lows on the five-minute. Where two overlap the finer one stays. Anything traded through is
+     dropped. The nearest three a side */
   function zones(M, F, p) {
-    const o = scan(M, 4, 30, 2.5); for (const z of scan(F, 1.5, 24, 1)) if (!o.some(q => q.side === z.side && q.lo <= z.hi && q.hi >= z.lo)) o.push(z);
+    const o = [], held = z => [M, F].every(C => { for (let k = C.length - 1; k >= 0 && C[k][0] >= z.t; k--) if (z.side > 0 ? C[k][3] < z.lo : C[k][2] > z.hi) return false; return true });
+    for (const g of [scan(M, 4, 30, 2.5, 8), scan(F, 1.5, 24, 1, 5), scan(by15(F), 1.3, 14, .8, 3), swings(F, 6, 2.5, 24)]) for (const z of g) if (held(z) && !o.some(q => q.side === z.side && q.lo <= z.hi && q.hi >= z.lo)) o.push(z);
     return [1, -1].flatMap(s => o.filter(z => z.side === s && (s > 0 ? p >= z.lo : p <= z.hi)).sort((a, b) => s > 0 ? b.hi - a.hi : a.lo - b.lo).slice(0, 3));
   }
   const five = C => { const o = []; for (const c of C) { const t = c[0] - c[0] % 5, l = o[o.length - 1]; if (l && l[0] === t) { l[2] = Math.max(l[2], c[2]); l[3] = Math.min(l[3], c[3]); l[4] = c[4] } else o.push([t, c[1], c[2], c[3], c[4]]) } return o };
@@ -348,7 +367,7 @@ function chart() {
       const y = Y(v); x.strokeStyle = c; x.lineWidth = 1.5; x.globalAlpha = .4; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(0, y); x.lineTo(X1, y); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; x.lineWidth = 2; x.beginPath(); x.moveTo(X1, y); x.lineTo(pw, y); x.stroke(); x.lineWidth = 1;
     }
   }
-  const put2 = []; for (const [s, c, y, xs] of tags) { const X0 = Math.min(xs + 5, pw - 130); if (put2.some(q => Math.abs(q[1] - y) < 23 && Math.abs(q[0] - X0) < 135)) continue; put2.push([X0, y]); chip(s, X0, y, c === K.up ? '#0f3324' : '#3a1620', c) }
+  const put2 = []; for (const [s, c, y, xs] of tags) { let X0 = Math.min(xs + 5, pw - 130); if (target && X0 > pw - 265 && Math.abs(Y(target) + (Y(price) > Y(target) ? -15 : 15) - y) < 23) X0 = Math.max(5, pw - 268); if (put2.some(q => Math.abs(q[1] - y) < 23 && Math.abs(q[0] - X0) < 135)) continue; put2.push([X0, y]); chip(s, X0, y, c === K.up ? '#0f3324' : '#3a1620', c) }
   if (away[-1]) chip(`Supply ${B(away[-1][0].lo)}, $${usd(away[-1][1])} up`, 5, 14.5, '#3a1620', K.down); if (away[1]) chip(`Demand ${B(away[1][0].hi)}, $${usd(away[1][1])} down`, 5, bot - 14.5, '#0f3324', K.up);
   if (HL) {
     const busy = [...put2.map(q => [q[0], q[1], 135])]; if (away[-1]) busy.push([5, 14.5, 200]); if (away[1]) busy.push([5, bot - 14.5, 200]); if (target) busy.push([pw - 130, Y(target) + (Y(price) > Y(target) ? -15 : 15), 130]);
