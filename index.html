@@ -90,20 +90,25 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14.5px}td,th{
 
   const fair = p => Math.min(90, most(p));
 
-  /* supply and demand: the five-minute candle right before a strong move. It goes when price closes through it, or after a day */
-  function zones(F) {
-    let Z = []; for (let i = 25; i < F.length; i++) {
-      const c = F[i], b = c[4] - c[1]; let a = 0; for (let k = i - 24; k < i; k++) a += F[k][2] - F[k][3]; a /= 24;
-      Z = Z.filter(z => (z.side > 0 ? c[4] >= z.lo : c[4] <= z.hi) && i - z.i < 288);
+  function scan(C, K, n, max) {
+    let Z = []; for (let i = n + 4; i < C.length; i++) {
+      const c = C[i]; let a = 0; for (let k = i - n; k < i; k++) a += C[k][2] - C[k][3]; a /= n; if (!(a > c[4] * 2e-5)) continue;
+      Z = Z.filter(z => z.side > 0 ? c[3] >= z.lo : c[2] <= z.hi); // traded through the far side: broken, gone for good
       for (const z of Z) if (c[3] <= z.hi && c[2] >= z.lo) { if (!z.inn) z.tests++; z.inn = true } else z.inn = false;
-      if (Math.abs(b) > 1.3 * a) { const q = F[i - 1]; Z.push(b > 0 ? { lo: q[3], hi: Math.max(q[1], q[4]), side: 1, i, t: q[0], tests: 0, push: Math.abs(b) / a, inn: true } : { lo: Math.min(q[1], q[4]), hi: q[2], side: -1, i, t: q[0], tests: 0, push: Math.abs(b) / a, inn: true }) }
+      for (const s of [1, -1]) for (let L = 1; L <= 3; L++) {
+        const f = C[i - L + 1], b = C[i - L]; if (s * (c[4] - f[1]) < K * a || s * (c[4] - c[1]) <= 0) continue; let lo, hi;
+        if (s > 0) { lo = Math.min(b[3], f[3]); hi = Math.min(Math.max(b[1], b[4], lo + .3 * a), lo + max * a); if (c[4] <= hi) continue } else { hi = Math.max(b[2], f[2]); lo = Math.max(Math.min(b[1], b[4], hi - .3 * a), hi - max * a); if (c[4] >= lo) continue }
+        const hits = z => z.side === s && z.lo <= hi && z.hi >= lo; if (Z.some(z => hits(z) && z.t >= b[0])) break;
+        Z = Z.filter(z => !hits(z)); Z.push({ lo, hi, side: s, t: b[0], tests: 0, inn: true }); break
+      }
     }
     return Z;
   }
-  // overlapping levels on the same side are drawn as one
-  function tidy(Z) {
-    const out = []; for (const s of [1, -1]) { const L = Z.filter(z => z.side === s).sort((a, b) => a.lo - b.lo); let cur = null; for (const z of L) { if (cur && z.lo <= cur.hi) { cur.hi = Math.max(cur.hi, z.hi); cur.tests = Math.max(cur.tests, z.tests); cur.push = Math.max(cur.push, z.push); cur.n++; cur.t = Math.min(cur.t, z.t) } else { cur = { ...z, n: 1 }; out.push(cur) } } }
-    return out;
+  /* Supply and demand: the small candle that price left in a hurry, within three candles. Read from the one-minute
+     candles for the newest and the five-minute ones for the older. Where two overlap the newer stays. The nearest three a side */
+  function zones(M, F, p) {
+    const o = scan(M, 4, 30, 2.5); for (const z of scan(F, 1.5, 24, 1)) if (!o.some(q => q.side === z.side && q.lo <= z.hi && q.hi >= z.lo)) o.push(z);
+    return [1, -1].flatMap(s => o.filter(z => z.side === s && (s > 0 ? p >= z.lo : p <= z.hi)).sort((a, b) => s > 0 ? b.hi - a.hi : a.lo - b.lo).slice(0, 3));
   }
   const five = C => { const o = []; for (const c of C) { const t = c[0] - c[0] % 5, l = o[o.length - 1]; if (l && l[0] === t) { l[2] = Math.max(l[2], c[2]); l[3] = Math.min(l[3], c[3]); l[4] = c[4] } else o.push([t, c[1], c[2], c[3], c[4]]) } return o };
 
@@ -123,7 +128,7 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:14.5px}td,th{
     out.risky = had?.risky || read(RULE.risky); if (out.risky) { out.risky.level = level(out.risky.p); let up = out.risky.up; out.swaps = []; for (let k = RULE.risky + 1; k <= RULE.end; k++) { const r = read(k); if (!r) break; if (r.up !== up && r.p >= RULE.swap) { up = r.up; out.swaps.push(r) } } }
     const e = at(start + 14); if (e != null) { out.end = mean4(C[e]); out.up = out.end >= target } return out;
   }
-  root.Core = { cdf, vol, chance, fee, most, fair, zones, tidy, five, flow, round, mean4, RULE, level };
+  root.Core = { cdf, vol, chance, fee, most, fair, zones, five, flow, round, mean4, RULE, level };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script><script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], C = Core, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -156,12 +161,13 @@ async function history() {
   const last = m[m.length - 1][0]; for (const c of M) if (c[0] > last) m.push(c); else if (c[0] === last && (!hold || last === cur)) { const x = m[m.length - 1]; x[2] = Math.max(x[2], c[2]); x[3] = Math.min(x[3], c[3]); x[4] = c[4]; x[5] = Math.max(x[5], c[5]); x[6] = Math.max(x[6], c[6]) }
   M = fill(m, 1); F = f; if (hold) { hold = false; const o = calls.get(cur - cur % 15); if (o) o.m = -1 } if (!price) price = M[M.length - 1][4]; levels(); past(); ready = true; dirty = true;
 }
-function levels() { // five-minute history, with the newest part rebuilt from live minutes
-  const L = C.five(M), a = L[1][0], all = fill([...F.filter(c => c[0] < a), ...L.slice(1)], 5); Z = C.tidy(C.zones(all.slice(0, -1))).filter(z => z.side > 0 ? price >= z.lo : price <= z.hi) }
+function levels() { // only finished candles make a zone, but any trade through one removes it
+  const L = C.five(M), f = L[1][0], all = fill([...F.filter(c => c[0] < f), ...L.slice(1)], 5), l = M[M.length - 1], b = L[L.length - 1];
+  Z = C.zones(M.slice(0, -1), all.slice(0, -1), price).filter(z => z.side > 0 ? Math.min(l[3], b[3]) >= z.lo : Math.max(l[2], b[2]) <= z.hi) }
 
 /* ---------- live ---------- */
 function bar(L, t, step, p) { let c = L[L.length - 1]; if (!c) { c = [t, p, p, p, p, 0, 0]; L.push(c) } while (c[0] < t) { c = [c[0] + step, c[4], c[4], c[4], c[4], 0, 0]; if (c[0] === t) c[1] = c[2] = c[3] = c[4] = p; L.push(c) } return c }
-function trade(p, sec) { price = p; for (const [L, t, st] of [[S, Math.floor(sec), 1], [M, Math.floor(sec / 60), 1]]) { if (L === M && !ready && !M.length) continue; const c = bar(L, t, st, p); if (c[0] !== t) continue; c[2] = Math.max(c[2], p); c[3] = Math.min(c[3], p); c[4] = p; if (L === S) c[7] = 1 } if (S.length > 4200) S.splice(0, 600); dirty = true }
+function trade(p, sec) { price = p; for (const [L, t, st] of [[S, Math.floor(sec), 1], [M, Math.floor(sec / 60), 1]]) { if (L === M && !ready && !M.length) continue; const c = bar(L, t, st, p); if (c[0] !== t) continue; c[2] = Math.max(c[2], p); c[3] = Math.min(c[3], p); c[4] = p; if (L === S) c[7] = 1 } if (Z.some(z => z.side > 0 ? p < z.lo : p > z.hi)) Z = Z.filter(z => z.side > 0 ? p >= z.lo : p <= z.hi); if (S.length > 4200) S.splice(0, 600); dirty = true }
 function push(q, buy, sec) { const i = buy ? 5 : 6, m = Math.floor(sec / 60); for (let k = S.length - 1; k >= 0 && k > S.length - 6; k--) if (S[k][0] === Math.floor(sec)) { S[k][i] += q; break } for (let k = M.length - 1; k >= 0 && k > M.length - 3; k--) if (M[k][0] === m) { M[k][i] += q; break } }
 function sock(url, hello, on, name) {
   let n = 0, w, beat; const go = () => { w = new WebSocket(url); let opened = 0; beat = Date.now();
