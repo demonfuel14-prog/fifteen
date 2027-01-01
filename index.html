@@ -194,7 +194,7 @@ async function history() {
   const cut = S.find(s => s[7])?.[0] ?? 1e12; S = fill([...old.filter(s => s[0] < cut), ...S.filter(s => s[7] || s[0] >= cut)], 1);
   // keep anything newer that the live feed has already built
   const last = m[m.length - 1][0]; for (const c of M) if (c[0] > last) m.push(c); else if (c[0] === last && (!hold || last === cur)) { const x = m[m.length - 1]; x[2] = Math.max(x[2], c[2]); x[3] = Math.min(x[3], c[3]); x[4] = c[4]; x[5] = Math.max(x[5], c[5]); x[6] = Math.max(x[6], c[6]) }
-  M = fill(m, 1); F = f; if (hold) { hold = false; const o = calls.get(cur - cur % 15); if (o) o.m = -1 } if (!price) price = M[M.length - 1][4]; levels(); past(); ready = true; dirty = true;
+  M = fill(m, 1); F = f; if (hold) { hold = false; const o = calls.get(cur - cur % 15); if (o) o.m = -1 } if (!price) price = M[M.length - 1][4]; levels(); past(); ready = true; dirty = true; stats();
 }
 function levels() { // only finished candles make a zone, but any trade through one removes it
   const L = C.five(M), f = L[1][0], all = fill([...F.filter(c => c[0] < f), ...L.slice(1)], 5), l = M[M.length - 1], b = L[L.length - 1];
@@ -343,22 +343,29 @@ async function pastCandles(a, b) { // closed one-minute candles from minute a up
   const out = []; for (let s = a; s <= b; s += 300) out.push(...await j(`${CB}/candles?granularity=60&start=${s * 60}&end=${Math.min(b, s + 299) * 60}`)); const L = fill(out.map(c => [c[0] / 60, c[3], c[2], c[1], c[4], 0, 0]).sort((x, y) => x[0] - y[0]), 1), by = new Map(L.map(c => [c[0], c]));
   for (let s = a; s <= b; s += 1000) for (const k of await j(`${BN}&interval=1m&limit=1000&startTime=${s * 6e4}&endTime=${b * 6e4}`, 1)) { const c = by.get(k[0] / 6e4); if (c) { c[5] = +k[9]; c[6] = k[5] - k[9] } } return L
 }
+function count(r, st, q, up) { // adds one finished round to a record
+  const hit = c => c.up === up ? 0 : 1; if (!q.main.skip) r.main[hit(q.main)]++; else if (q.late) r.late[hit(q.late)]++; else r.skip++; if (q.risky.skip) r.rskip = (r.rskip || 0) + 1; else r.risky[q.risky.level - 1][hit(q.risky)]++; if (calls.get(st)?.swaps?.length || q.swaps.length) r.swap++; r.next = st + 15;
+}
+function fresher() { // the saved record plus any round that has just ended, graded from the live price until the final one is in
+  const r = JSON.parse(JSON.stringify(readR())), open = Math.floor(now() / 900) * 15; if (!ready || hold || open - r.next > 60) return r;
+  for (let st = r.next; st + 15 <= open; st += 15) { if (closed(st)) { r.next = st + 15; continue } const q = C.round(M, at, st, calls.get(st)), up = real.get(st) ?? q?.up; if (!q?.main || !q.risky || up === undefined) break; count(r, st, q, up) } return r;
+}
 async function tally() {
   if (tally.on || !ready || hold || document.hidden) return; tally.on = true; try {
     let r = readR(); const open = Math.floor(now() / 900) * 15; if (r.next + 15 <= open) {
       const last = Math.min(open - 15, r.next + 15 * 95), res = !reach ? null : await fetch(`${KB}/results?coin=${COIN}&from=${(r.next + 15) * 60}&to=${(last + 15) * 60}`, { signal: AbortSignal.timeout(9000) }).then(x => x.ok ? x.json() : null).catch(() => null); for (const [t, up] of res || []) real.set(Math.round(t / 60) - 15, !!up);
       let L = M, f = m => at(m); const i0 = r.next - 1 - M[0][0], flowOk = i0 > 130 && M.slice(i0 - 8, i0 + 10).some(c => c[5] + c[6] > 0);
-      if (!flowOk && r.next + 45 <= open) { L = await pastCandles(r.next - 190, last + 14); f = m => { const i = m - L[0][0]; return i >= 0 && i < L.length ? i : null } }
+      if (reach ? !flowOk && r.next + 45 <= open : now() / 60 > r.next + 16.5) { L = await pastCandles(r.next - 190, last + 14); f = m => { const i = m - L[0][0]; return i >= 0 && i < L.length ? i : null } }
       r = readR(); for (let st = r.next; st <= last; st += 15) {
         const known = real.get(st), old = now() / 60 > st + (reach ? 45 : 16.5); if (closed(st)) { r.next = st + 15; continue } const q = C.round(L, f, st, calls.get(st)); if (known === undefined && !old) break; // Kalshi takes a few minutes to post a result
         const up = known ?? q?.up; if (!q?.main || !q.risky || up === undefined) { if (!old) break; r.next = st + 15; continue }
-        const hit = c => c.up === up ? 0 : 1; if (!q.main.skip) r.main[hit(q.main)]++; else if (q.late) r.late[hit(q.late)]++; else r.skip++; if (q.risky.skip) r.rskip = (r.rskip || 0) + 1; else r.risky[q.risky.level - 1][hit(q.risky)]++; if (calls.get(st)?.swaps?.length || q.swaps.length) r.swap++; r.next = st + 15
+        real.set(st, up); count(r, st, q, up)
       }
       rmem = r; try { localStorage.setItem(RK, JSON.stringify(r)) } catch { } stats(); past()
     } } catch { } tally.on = false
 }
 function stats() {
-  const r = readR(), sum = (...L) => L.reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]), m = sum(r.main, r.late), k = sum(...r.risky), all = sum(m, k), n = q => q[0] + q[1], pct = q => Math.round(q[0] / n(q) * 100) + '%', rec = q => `<span class="up" style="font-size:inherit;color:var(--up)">${q[0]}</span>–<span style="font-size:inherit;color:var(--down)">${q[1]}</span>`;
+  const r = fresher(), sum = (...L) => L.reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]), m = sum(r.main, r.late), k = sum(...r.risky), all = sum(m, k), n = q => q[0] + q[1], pct = q => Math.round(q[0] / n(q) * 100) + '%', rec = q => `<span class="up" style="font-size:inherit;color:var(--up)">${q[0]}</span>–<span style="font-size:inherit;color:var(--down)">${q[1]}</span>`;
   put($('#sfrom'), 'Since January 1, 2027'); html($('#sm'), rec(m)); html($('#sr'), rec(k)); put($('#smp'), n(m) ? `${pct(m)} win rate` : 'No calls yet'); put($('#srp'), n(k) ? `${pct(k)} win rate` : 'No calls yet'); put($('#sa'), n(all) ? pct(all) : '–'); put($('#sap'), n(all) ? `${all[0]} of ${n(all)} calls right` : 'Both together');
   const w = q => `${q[0]}–${q[1]}`; put($('#sd'), `Wins first, then losses. Main has ${w(r.main)} at 13:00 left and ${w(r.late)} on late calls, with ${r.skip} skipped. Risky has ${w(r.risky[0])} on Level 1, ${w(r.risky[1])} on Level 2 and ${w(r.risky[2])} on Level 3${r.rskip ? `, with ${r.rskip} skipped` : ''}, judged on the side it called first.`)
 }
@@ -492,7 +499,7 @@ $('#snd').onclick = async e => { const b = e.currentTarget; if (snd) { snd.close
 /* ---------- running ---------- */
 let was = 0, sec = 0, min = 0; function frame(t) { const dt = Math.min(.05, (t - was) / 1e3 || 0); was = t; if (dirty && t - (frame.c || 0) > 60) { dirty = false; frame.c = t; chart() } if (ready && !hold) paint(t); requestAnimationFrame(frame) } requestAnimationFrame(frame);
 let tick = Date.now(); async function refill() { if (filling) return; filling = true; try { await history() } catch { } filling = false }
-setInterval(() => { const n = now(), gap = Date.now() - tick; tick = Date.now(); if (ready && (gap > 6e3 || (lastCb && Date.now() - lastCb > 12e3))) hold = true; if (hold && Date.now() - lastCb < 5e3 && Date.now() - (refill.at || 0) > 2500) { refill.at = Date.now(); refill() } if (ready && !hold) { bar(S, Math.floor(n), 1, price); const k = M.length; bar(M, Math.floor(n / 60), 1, price); if (M.length !== k) { levels(); past(); if (M.length > 1500) M.splice(0, 60) } } panel(); if (ready && !hold) pressure(); if (Math.floor(n) !== sec) { sec = Math.floor(n); if (!hold) slow(); dirty = true; board(); if (sec % 8 === 0) settle(); if (sec % 10 === 5) tally() } }, 150);
+setInterval(() => { const n = now(), gap = Date.now() - tick; tick = Date.now(); if (ready && (gap > 6e3 || (lastCb && Date.now() - lastCb > 12e3))) hold = true; if (hold && Date.now() - lastCb < 5e3 && Date.now() - (refill.at || 0) > 2500) { refill.at = Date.now(); refill() } if (ready && !hold) { bar(S, Math.floor(n), 1, price); const k = M.length; bar(M, Math.floor(n / 60), 1, price); if (M.length !== k) { levels(); past(); stats(); if (M.length > 1500) M.splice(0, 60) } } panel(); if (ready && !hold) pressure(); if (Math.floor(n) !== sec) { sec = Math.floor(n); if (!hold) slow(); dirty = true; board(); if (sec % 8 === 0) settle(); if (sec % 10 === 5) tally() } }, 150);
 $$('[data-n]').forEach(e => e.textContent = CO.name); $$('[data-k]').forEach(e => e.textContent = COIN); $$('#board a').forEach(e => { if (e.dataset.c === COIN) e.setAttribute('aria-current', 'page') }); trades(); stats(); kalshi(); polymarket(); kbig(); start(); (async () => { for (let k = 0; ; k++) try { await history(); break } catch (e) { console.warn('history', e); $('#sub').textContent = 'Couldn’t load the price history. Trying again.'; await new Promise(r => setTimeout(r, Math.min(20e3, 2e3 * (k + 1)))) } })();
 // every five minutes the minutes built here are checked against Coinbase's own
 setInterval(() => { if (!document.hidden) history().catch(() => { }) }, 3e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && ready && !hold) refill() });
